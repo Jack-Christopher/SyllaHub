@@ -1,0 +1,193 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>SyllaHub - Registro</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+
+  <!-- Favicons -->
+  <link href="{% static 'core/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'core/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Poppins:300,400,500,700" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'core/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'core/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'core/vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="{% static 'core/css/style.css' %}" rel="stylesheet">
+
+</head>
+
+<body>
+  <!-- Section: Design Block -->
+  <section class="background-radial-gradient overflow-hidden">
+    <style>
+      .background-radial-gradient {
+        background-color: hsl(218, 41%, 15%);
+        background-image: radial-gradient(650px circle at 0% 0%,
+            hsl(218, 41%, 35%) 15%,
+            hsl(218, 41%, 30%) 35%,
+            hsl(218, 41%, 20%) 75%,
+            hsl(218, 41%, 19%) 80%,
+            transparent 100%),
+          radial-gradient(1250px circle at 100% 100%,
+            hsl(218, 41%, 45%) 15%,
+            hsl(218, 41%, 30%) 35%,
+            hsl(218, 41%, 20%) 75%,
+            hsl(218, 41%, 19%) 80%,
+            transparent 100%);
+      }
+
+      #radius-shape-1 {
+        height: 220px;
+        width: 220px;
+        top: -60px;
+        left: -130px;
+        background: radial-gradient(#44006b, #ad1fff);
+        overflow: hidden;
+      }
+
+      #radius-shape-2 {
+        border-radius: 38% 62% 63% 37% / 70% 33% 67% 30%;
+        bottom: -60px;
+        right: -110px;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(#44006b, #ad1fff);
+        overflow: hidden;
+      }
+
+      .bg-glass {
+        background-color: hsla(0, 0%, 100%, 0.9) !important;
+        backdrop-filter: saturate(200%) blur(25px);
+      }
+    </style>
+
+    <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
+      <div class="row gx-lg-5 align-items-center mb-5">
+        <div class="col-lg-6 mb-5 mb-lg-0" style="z-index: 10">
+          <h1 class="my-5 display-6 fw-bold ls-tight" style="color: hsl(218, 81%, 95%)">
+            Tu Aprendizaje Cobra Vida Con
+            <span style="color: hsl(218, 81%, 75%)">SyllaHub</span>
+          </h1>
+          <p class="mb-4 opacity-70" style="color: hsl(218, 81%, 85%)">
+            Descubre planes de estudio, comparte conocimientos y forma parte de un espacio colaborativo único. ¡Haz que tu viaje académico sea extraordinario! 
+          </p>
+          <hr class="d-none d-lg-block mb-4" style="border-color: hsl(218, 81%, 85%); border-width: 2px; width: 50%; margin-left: 0px">
+          <p class="mb-4 opacity-70" style="color: hsl(218, 81%, 85%)">
+            ¡Regístrate ahora y déjate llevar por la innovación educativa en Syllahub!
+          </p>
+        </div>
+
+        <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
+          <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
+          <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+
+          <div class="card bg-glass">
+            <div class="card-body px-4 py-5 px-md-5">
+              <form action="{% url 'signup' %}" method="POST">
+                {% csrf_token %}
+                
+                {% if messages %}
+                  <ul class="messages">
+                    {% for message in messages %}
+                    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                    {% endfor %}
+                  </ul>
+                  {% endif %}
+
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <div class="form-outline">
+                      <input type="text" id="firstname" name="firstname" class="form-control" />
+                      <label class="form-label" for="firstname">Nombres</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <div class="form-outline">
+                      <input type="text" id="lastname" name="lastname" class="form-control" />
+                      <label class="form-label" for="lastname">Apellidos</label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Email input -->
+                <div class="form-outline mb-4">
+                  <input type="email" id="email" name="email" class="form-control" />
+                  <label class="form-label" for="email">Correo Electrónico</label>
+                </div>
+
+
+                <!-- Username input -->
+                <div class="form-outline mb-4">
+                  <input type="text" id="username" name="username" class="form-control" />
+                      <label class="form-label" for="username">Nombre de Usuario</label>
+                </div>
+
+                <div class="row">
+                  <!-- Password input -->
+                  <div class="col-md-6 mb-4">
+                    <div class="form-outline">
+                      <input type="password" id="password1" name="password1" class="form-control" />
+                      <label class="form-label" for="password1"> Contraseña</label> 
+                    </div>
+                  </div>
+                  <!-- Password confirmation input -->
+                  <div class="col-md-6 mb-4">
+                    <div class="form-outline">
+                      <input type="password" id="password2" name="password2" class="form-control" />
+                      <label class="form-label" for="password2">Confirmar Contraseña</label>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Submit button -->
+                <button type="submit" class="btn btn-primary btn-block mb-4">
+                  Registrarse
+                </button>
+
+                <!-- Login buttons -->
+                <div class="text-center">
+                  <p>Alternativamente, procede con:</p>
+                  <a href="{% url 'login' %}" class="btn btn-outline-dark btn-floating mx-1">
+                    <i class="bx bxs-user"></i>
+                    <span class="align-middle">Iniciar Sesión</span>
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Section: Design Block -->
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'core/vendor/purecounter/purecounter_vanilla.js' %}" ></script>
+  <script src="{% static 'core/vendor/aos/aos.js' %}" ></script>
+  <script src="{% static 'core/vendor/bootstrap/js/bootstrap.bundle.min.js' %}" ></script>
+  <script src="{% static 'core/vendor/glightbox/js/glightbox.min.js' %}" ></script>
+  <script src="{% static 'core/vendor/isotope-layout/isotope.pkgd.min.js' %}" ></script>
+  <script src="{% static 'core/vendor/swiper/swiper-bundle.min.js' %}" ></script>
+
+  <!-- Template Main JS File -->
+  <script src="{% static 'core/js/main.js' %}" ></script>
+  
+</body>
+
+</html>
