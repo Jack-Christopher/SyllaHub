@@ -101,6 +101,14 @@
             <div class="card-body px-4 py-5 px-md-5">
               <form action="{% url 'login' %}" method="post">
                 {% csrf_token %}
+
+                {% if messages %}
+                  <ul class="messages">
+                    {% for message in messages %}
+                      <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
                 
                 <!-- username input -->
                 <div class="form-outline mb-4">
