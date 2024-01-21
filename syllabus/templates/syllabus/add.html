@@ -1,0 +1,74 @@
+{% extends "syllabus/base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="container mx-auto justify-content-center"
+      style="background-color: #f8f9fa; border-radius: 15px; width: 75%; padding: 12px;">
+
+        {% include 'syllabus/messages.html' %}
+
+        <div class="col-12 text-center">
+          <h1>Subir Archivo</h1>
+        </div>
+
+
+        <section class="vh-100">
+          <div class="container-fluid h-custom">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+              <div class="col-md-9 col-lg-6 col-xl-5">
+                <img src="{% static 'syllabus/img/upload.jpg' %}"
+                  class="img-fluid" alt="Sample image">
+              </div>
+              <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+                <form action="{% url 'syllabus-add' %}" method="POST" enctype="multipart/form-data">
+                  {% csrf_token %}
+                  
+                  <div class="form-outline mb-4">
+                    <select class="form-select" name="course" id="course">
+                      <option selected>Seleccione el curso</option>
+                      {% for course in courses %}
+                        <option value="{{ course.id }}">{{ course.name }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+
+                  <div class="form-outline mb-4">
+                    <input type="text" id="teacher" class="form-control form-control-md" name="teacher"
+                      placeholder="Ingrese el nombre del docente" />
+                    <label class="form-label" for="teacher">Docente</label>
+                  </div>
+
+                  <div class="form-outline mb-4">
+                    <input type="text" id="academic_period" class="form-control form-control-md" name="academic_period"
+                      placeholder="Ingrese el periodo académico" />
+                    <label class="form-label" for="academic_period">Periodo Académico</label>
+                  </div>
+
+                  <div class="form-outline mb-4">
+                    <input type="file" id="file" class="form-control form-control-md" name="file"
+                      placeholder="Seleccione el archivo" />
+                    <label class="form-label" for="file">Archivo</label>
+                  </div>
+        
+                  <div class="text-center text-lg-start mt-4 pt-2">
+                    <button type="submit" class="btn btn-primary btn-lg"
+                      style="padding-left: 2.5rem; padding-right: 2.5rem;">Subir Archivo</button>
+                  </div>
+        
+                </form>
+              </div>
+            </div>
+          </div>
+          <div
+            class="d-flex flex-column flex-md-row text-center text-md-start justify-content-between py-4 px-4 px-xl-5 bg-primary">
+            <!-- deep message -->
+            <div class="text-white mb-3 mb-md-0">
+              Sube tus sílabos, ilumina el sendero de aprendizaje para todos.
+            </div>
+        
+          </div>
+        </section>
+
+
+    </div>
+{% endblock %}

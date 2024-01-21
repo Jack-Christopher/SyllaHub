@@ -1,0 +1,86 @@
+{% extends "syllabus/base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="container mx-auto justify-content-center"
+      style="background-color: #f8f9fa; border-radius: 15px; width: 75%; padding: 20px;">
+      
+      {% include 'syllabus/messages.html' %}
+
+        <div class="row">
+            <div class="col-12">
+                <h1>Mis Archivos</h1>
+            </div>
+        </div>
+
+
+        <div class="row py-3">
+            <div class="col-12">
+              <a href="{% url 'syllabus-add' %}"
+                class="btn btn-success btn-lg"
+              >
+                <i class="bi bi-file-earmark-plus"></i>
+                <span class="mx-2">Subir Archivo</span>
+              </a>
+            </div>
+        </div>
+
+        {% if not syllabuses %}
+          <div class="d-flex justify-content-center">
+            <img 
+              src="{% static 'syllabus/img/empty-results.jpg' %}" 
+              height="300px"
+
+              alt="No hay resultados"
+              style="border-radius: 15px;"
+            >
+            <h2 class="text-center text-muted align-self-center col-4 mx-4">
+              Aún no has subido ningún archivo
+            </h2>
+          </div>
+        {% else %}
+          <div class="row">
+              <div class="col-12">
+                  <table class="table table-hover">
+                      <thead>
+                          <tr>
+                              <th>Período Académico</th>
+                              <th>Curso</th>
+                              <th>Docente</th>
+                              <th>Acciones</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          {% for syllabus in syllabuses %}
+                              <tr>
+                                  <td>{{ syllabus.academic_period }}</td>
+                                  <td>{{ syllabus.course }}</td>
+                                  <td>{{ syllabus.teacher }}</td>
+                                  <td>
+                                    <div class="btn-group justify-content-center d-grid gap-2 d-md-flex" role="group">
+                                      <a href="{% url 'syllabus-download' syllabus.id %}"
+                                        class="btn btn-sm btn-primary" target="_blank"
+                                      >
+                                        Descargar
+                                      </a>
+                                      <a href="{% url 'syllabus-edit' syllabus.id %}"
+                                        class="btn btn-sm btn-warning"
+                                      >
+                                        Editar
+                                      </a>
+                                      <form action="{% url 'syllabus-delete' syllabus.id %}" method="POST" class="d-inline">
+                                          {% csrf_token %}
+                                          <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                      </form>
+                                      
+                                    </div>
+                                  </td>
+                              </tr>
+                          {% endfor %}
+                      </tbody>
+                  </table>
+              </div>
+          </div>
+        {% endif %}
+    </div>
+{% endblock %}

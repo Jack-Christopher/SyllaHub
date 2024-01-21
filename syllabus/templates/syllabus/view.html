@@ -1,0 +1,18 @@
+{% extends "syllabus/base.html" %}
+{% load static %}
+
+{% block content %}
+  <div class="container mx-auto justify-content-center"
+    style="background-color: #f8f9fa; border-radius: 15px; width: 75%; padding: 20px;">
+    
+    {% include 'syllabus/messages.html' %}
+
+    <div class="row">
+      <div class="col-12">
+        <h1>{{ syllabus }}</h1>
+
+        
+      </div>
+    </div>
+  </div>
+{% endblock %}

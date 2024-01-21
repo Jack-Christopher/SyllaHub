@@ -1,0 +1,112 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>SyllaHub - Syllabus Hub</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <link href="{% static 'core/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'core/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Poppins:300,400,500,700" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'core/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'core/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'core/vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Template Main CSS File -->
+  <link href="{% static 'core/css/style.css' %}" rel="stylesheet">
+  <link href="{% static 'syllabus/css/add.css' %}" rel="stylesheet">
+  <link href="{% static 'syllabus/css/carousel.css' %}" rel="stylesheet">
+
+</head>
+
+<body>
+  <header id="header" class="navbar fixed-top d-flex align-items-center">
+    <div class="container d-flex justify-content-between align-items-center">
+
+      <div id="logo">
+        <a href="/">
+          <img 
+            src="{% static 'core/img/logo.png' %}" 
+            height="50px"
+            alt="SyllaHub Logo"
+            style="border-radius: 15px;"
+          >
+        </a>
+      </div>
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto active" href="/syllabus/">Inicio</a></li>
+          {% if request.user.is_authenticated %}
+            <li>
+              <a class="nav-link scrollto" href={% url 'syllabus-my-files' %}>Mis Archivos</a></li>
+          {% endif %}
+          <li class="dropdown">
+            <a href="#">
+              <span>
+                <i class="bi bi-filter"></i>
+                Filtrar
+              </span> 
+              <i class="bi bi-chevron-down"></i>
+            </a>
+            <ul>
+              <li><a href="#">por Curso</a></li>
+              <li><a href="#">por Año</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="#">
+              <span>
+                <i class="bi bi-person-circle"></i> 
+                Cuenta
+              </span> 
+              <i class="bi bi-chevron-down"></i>
+            </a>
+            <ul>
+              {% if request.user.is_authenticated %}
+                <li><a href="/profile">Perfil</a></li>
+                <li><a href="/dashboard">Tablero</a></li>
+                <form action="/logout/" method="post">
+                  {% csrf_token %}
+                  <li><button type="submit" class="btn btn-block">Cerrar Sesión</button></li>
+                </form>
+
+              {% else %}
+                <li><a href="/login">Iniciar Sesión</a></li>
+                <li><a href="/signup">Registrarse</a></li>
+              {% endif %}
+            </ul>
+          </li>
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav>
+    </div>
+  </header>
+
+
+  <div style="margin-top: 8%;"> 
+    {% block content %}{% endblock %}
+  </div>
+
+
+  <script src="{% static 'core/vendor/bootstrap/js/bootstrap.bundle.min.js' %}" ></script>
+  <script src="{% static 'syllabus/js/main.js' %}" ></script>
+  <script src="{% static 'syllabus/js/carousel.js' %}" ></script>
+  
+
+</body>
+
+</html>

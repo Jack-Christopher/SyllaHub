@@ -1,0 +1,81 @@
+{% extends "syllabus/base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="container mx-auto justify-content-center"
+      style="background-color: #f8f9fa; border-radius: 15px; width: 75%; padding: 12px;">
+
+        {% include 'syllabus/messages.html' %}
+
+        <div class="col-12 text-center">
+          <h1>Editar Archivo</h1>
+        </div>
+
+
+        <section class="vh-100">
+          <div class="container-fluid h-custom">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+              <div class="col-md-9 col-lg-6 col-xl-5">
+                <img src="{% static 'syllabus/img/edit.jpg' %}"
+                  class="img-fluid" alt="Sample image">
+              </div>
+              <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+                <form action="{% url 'syllabus-edit' syllabus.id %}" method="POST" enctype="multipart/form-data">
+                  {% csrf_token %}
+                  
+                  <div class="form-outline mb-4">
+                    <select class="form-select" name="course" id="course">
+                      <option selected value="{{ syllabus.course.id }}">{{ syllabus.course.name }}</option>
+                      {% for course in courses %}
+                        {% if course.id != syllabus.course.id %}
+                          <option value="{{ course.id }}">{{ course.name }}</option>
+                        {% endif %}
+                      {% endfor %}
+                    </select>
+                  </div>
+
+                  <div class="form-outline mb-4">
+                    <input type="text" id="teacher" class="form-control form-control-md" name="teacher"
+                      placeholder="Ingrese el nombre del docente" value="{{ syllabus.teacher }}" />
+                    <label class="form-label" for="teacher">Docente</label>
+                  </div>
+
+                  <div class="form-outline mb-4">
+                    <input type="text" id="academic_period" class="form-control form-control-md" name="academic_period"
+                      placeholder="Ingrese el periodo académico" value="{{ syllabus.academic_period }}" />
+                    <label class="form-label" for="academic_period">Periodo Académico</label>
+                  </div>
+
+                  <div class="form-outline mb-4">
+                    <input type="file" id="file" class="form-control form-control-md" name="file"
+                      placeholder="Seleccione el archivo" />
+                    <label class="form-label" for="file">Archivo</label>
+                    <!-- small font -->
+                      <div class="alert alert-secondary alert-dismissible fade show" role="alert">
+                        <strong>¡Atención!</strong> Sube un archivo solo si deseas actualizarlo.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                      </div>
+                  </div>
+        
+                  <div class="text-center text-lg-start mt-4 pt-2">
+                    <button type="submit" class="btn btn-primary btn-lg"
+                      style="padding-left: 2.5rem; padding-right: 2.5rem;">Actualizar Datos</button>
+                  </div>
+        
+                </form>
+              </div>
+            </div>
+          </div>
+          <div
+            class="d-flex flex-column flex-md-row text-center text-md-start justify-content-between py-4 px-4 px-xl-5 bg-primary">
+            <!-- deep message -->
+            <div class="text-white mb-3 mb-md-0">
+              Edita con cuidado: cada palabra cuenta en la construcción del aprendizaje
+            </div>
+        
+          </div>
+        </section>
+
+
+    </div>
+{% endblock %}
