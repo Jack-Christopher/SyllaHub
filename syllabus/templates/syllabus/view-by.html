@@ -1,0 +1,54 @@
+{% extends "syllabus/base.html" %}
+{% load static %}
+
+{% block content %}
+  <div class="container mx-auto justify-content-center"
+    style="background-color: #f8f9fa; border-radius: 15px; width: 75%; padding: 20px;">
+    
+    {% include 'syllabus/messages.html' %}
+
+    <div class="row">
+      <div class="col-12">
+        {% if courses %}
+          <h1>Sílabos por Curso</h1>
+        {% elif syllabuses %}
+          <h1>Sílabos por Año</h1>
+        {% endif %}
+
+        {% for course in courses %}
+          <div class="card my-3">
+            <div class="card-body">
+              <h5 class="card-title">{{ course }}</h5>
+              <p class="card-text">
+                {% for syllabus in course.syllabus_set.all %}
+                  <a href="{% url 'syllabus-view' syllabus.id %}">
+                    {{ syllabus.academic_period }}
+                  </a>
+                  <br>
+                {% endfor %}
+              </p>
+            </div>
+          </div>
+        {% endfor %}
+
+        <!-- iterate over each item dict and show their values -->
+        {% for year, syllabuses in syllabuses.items %}
+          <div class="card my-3">
+            <div class="card-body">
+              <h5 class="card-title">{{ year }}</h5>
+              <p class="card-text">
+                {% for syllabus in syllabuses %}
+                  <a href="{% url 'syllabus-view' syllabus.id %}">
+                    {{ syllabus.course }}
+                  </a>
+                  <br>
+                {% endfor %}
+              </p>
+            </div>
+          </div>
+        {% endfor %}
+        
+      </div>
+    </div>
+  </div>
+{% endblock %}

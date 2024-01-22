@@ -58,13 +58,15 @@
             <a href="#">
               <span>
                 <i class="bi bi-filter"></i>
-                Filtrar
+                Ordenar
               </span> 
               <i class="bi bi-chevron-down"></i>
             </a>
             <ul>
-              <li><a href="#">por Curso</a></li>
-              <li><a href="#">por Año</a></li>
+              <li><a href="{% url 'syllabus-view-by-course' %}">
+                por Curso</a></li>
+              <li><a href="{% url 'syllabus-view-by-year' %}">
+                por Año</a></li>
             </ul>
           </li>
           <li class="dropdown">

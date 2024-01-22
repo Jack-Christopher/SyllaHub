@@ -83,3 +83,20 @@ def view(request, syllabus_id):
     return render(request, "syllabus/view.html", {"syllabus": syllabus})
 
 
+def view_by_course(request):
+    courses = Course.objects.all()
+    return render(request, "syllabus/view-by.html", {"courses": courses})    
+    
+def view_by_year(request):
+    syllabuses = Syllabus.objects.all()
+
+    temp = {}
+    for syllabus in syllabuses:
+        if syllabus.academic_period not in temp:
+            temp[syllabus.academic_period] = [syllabus]
+        else:
+            temp[syllabus.academic_period].append(syllabus)
+
+    syllabuses = dict(sorted(temp.items(), key=lambda x: x[0]))
+
+    return render(request, "syllabus/view-by.html", {"syllabuses": syllabuses})
