@@ -80,7 +80,6 @@
             <ul>
               {% if request.user.is_authenticated %}
                 <li><a href="/profile">Perfil</a></li>
-                <li><a href="/dashboard">Tablero</a></li>
                 <form action="/logout/" method="post">
                   {% csrf_token %}
                   <li><button type="submit" class="btn btn-block">Cerrar Sesión</button></li>
